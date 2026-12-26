@@ -19,7 +19,7 @@ RUN python -m build --wheel --outdir /dist packages/detect \
 # build. The pin is the release's cosign-signed checksums.txt line, verified when it
 # was bumped (docs/development.md#build); `just verify-dockerfile-checksum` checks
 # that a wrong pin fails.
-FROM debian:12-slim@sha256:7c7b2c966bc9ee8cedfeef67e0e279108992c77681fa595db4a9d65c06ccc587 AS leaks
+FROM debian:12-slim@sha256:8fc23199a66929a35c183c2592c022cd5a99f07fd512fc0e1b9cee4b7329fe2c AS leaks
 ARG BETTERLEAKS_VERSION=1.8.1
 ARG BETTERLEAKS_SHA256=efa407244e1ea8e35f582b8a42becdeac08bdead04f68eb752adda722d583c2a
 RUN apt-get update \
