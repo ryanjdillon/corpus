@@ -1,7 +1,7 @@
 # Base images are pinned by digest, so a rebuild of a
 # release gets the same layers; the tag stays in the reference for readers and
 # Renovate, which proposes the bumps.
-FROM python:3.12-slim@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1 AS build
+FROM python:3.15-slim@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a AS build
 WORKDIR /src
 RUN pip install --no-cache-dir hatchling build
 COPY pyproject.toml README.md ./
@@ -19,7 +19,7 @@ RUN python -m build --wheel --outdir /dist packages/detect \
 # build. The pin is the release's cosign-signed checksums.txt line, verified when it
 # was bumped (docs/development.md#build); `just verify-dockerfile-checksum` checks
 # that a wrong pin fails.
-FROM debian:12-slim@sha256:7c7b2c966bc9ee8cedfeef67e0e279108992c77681fa595db4a9d65c06ccc587 AS leaks
+FROM debian:12-slim@sha256:8fc23199a66929a35c183c2592c022cd5a99f07fd512fc0e1b9cee4b7329fe2c AS leaks
 ARG BETTERLEAKS_VERSION=1.8.1
 ARG BETTERLEAKS_SHA256=efa407244e1ea8e35f582b8a42becdeac08bdead04f68eb752adda722d583c2a
 RUN apt-get update \
@@ -31,7 +31,7 @@ RUN apt-get update \
  && install -m 0755 /tmp/betterleaks /usr/local/bin/betterleaks \
  && /usr/local/bin/betterleaks version
 
-FROM python:3.12-slim@sha256:a6e34c598f2467ed0e9a8d349809fcd8b5c603269512df273a0bb1784edc11b1
+FROM python:3.15-slim@sha256:0f67aa500f18586fe4e9bb124c4431661e28e5254fddab76027fc8b8fc751b8a
 ENV PYTHONUNBUFFERED=1
 # Enable the external credential scanner. corpus_detect.leaks falls back to its local
 # regexes if the binary is ever absent or fails; the enrich audit counts which ran
